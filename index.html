@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARTSPACE</title>
+<meta name="description" content="ARTSPACE — personal art portfolio. Draw · Create · Inspire">
+<meta property="og:title" content="ARTSPACE"><meta property="og:description" content="Your Art, Your Space, Your Identity."><meta property="og:type" content="website"><meta name="theme-color" content="#343F69">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--slate:#7785A8;--slate-l:#A9B3CB;--slate-p:#DDE2EE;--charcoal:#2D343B;--paper:#F1F1EF;--accent:#B60000;--navy:#343F69;
+--shadow:0 10px 30px -12px rgba(52,63,105,.45);--soft:0 4px 14px -6px rgba(52,63,105,.35)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;font-family:Inter,'Noto Sans Thai',system-ui,sans-serif;background:var(--paper);color:var(--charcoal);-webkit-font-smoothing:antialiased;line-height:1.55}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.brush{font-family:'Permanent Marker',cursive;transform:skewX(-6deg);display:inline-block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:600;transition:.2s;box-shadow:var(--soft)}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.dark{background:var(--charcoal);color:#fff}.dark:hover{background:var(--navy)}
+.light{background:#fff;color:var(--charcoal)}.outline{background:rgba(255,255,255,.7);border:1px solid rgba(45,52,59,.6);color:var(--charcoal);box-shadow:none}
+.danger{background:var(--accent);color:#fff}
+.field{width:100%;border:1px solid rgba(119,133,168,.5);background:rgba(255,255,255,.85);border-radius:12px;padding:10px 14px;font:inherit;font-size:14px;outline:none;transition:.15s}
+.field:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(119,133,168,.3)}
+label.l{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.card{background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:18px;box-shadow:var(--shadow)}
+.slash{background:linear-gradient(115deg,transparent 0 40%,rgba(255,255,255,.07) 40% 55%,transparent 55%),linear-gradient(160deg,#343F69 0%,#4a5784 55%,#7785A8 100%);color:#fff}
+.under{display:block;height:8px;width:150px;margin-top:2px}
+/* header */
+header.top{position:absolute;inset:0 0 auto 0;z-index:30}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px}
+.logo{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:24px}.logo svg{width:28px;height:28px}
+nav.main{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:500;color:#fff}
+nav.main a{opacity:.9}nav.main a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+nav.main a.btn{background:rgba(45,52,59,.9);opacity:1}
+.burger{display:none;background:rgba(45,52,59,.85);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:20px}
+@media(max-width:760px){nav.main{display:none;position:absolute;top:60px;left:16px;right:16px;flex-direction:column;align-items:stretch;gap:2px;background:rgba(45,52,59,.97);border-radius:16px;padding:10px}nav.main.open{display:flex}nav.main a{padding:12px 14px}.burger{display:block}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:140px 0 90px}
+.hero .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(52px,9vw,96px);line-height:1}
+.hero .pic{max-width:420px;margin:0 auto;transform:rotate(2deg);transition:.3s;display:block;position:relative}.hero .pic:hover{transform:none}
+.hero .pic img,.frame{border:6px solid #fff;border-radius:24px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/5;object-fit:cover}
+.tag{position:absolute;left:-10px;bottom:-10px;background:var(--accent);color:#fff;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:600;box-shadow:var(--soft)}
+.bgpaw{position:absolute;color:rgba(255,255,255,.1)}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:110px}}
+section.s{padding:64px 0}
+h2.sec{font-size:36px;color:var(--navy);margin-bottom:24px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.art{display:block;transition:.3s;transform:rotate(var(--r,0deg))}.art:hover{transform:translateY(-6px)}
+.art .im{border:4px solid #fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--slate-p)}
+.art img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:.5s}.art:hover img{transform:scale(1.06)}
+.art h3{font-size:16px;margin-top:10px}.art p{font-size:12px;color:var(--slate)}
+.empty{background:rgba(255,255,255,.7);border-radius:16px;padding:40px;text-align:center;color:var(--slate)}
+footer.foot{background:var(--charcoal);color:var(--slate-l)}footer.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.social{display:flex;gap:16px;flex-wrap:wrap}.social a{font-size:13px;border:1px solid currentColor;border-radius:999px;padding:3px 12px}.social a:hover{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--slate-p);color:var(--navy);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.chip button{border:0;background:none;color:inherit;padding:0;font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;align-items:center;justify-content:space-between}
+.pill{border:0;border-radius:999px;padding:6px 16px;font-size:14px;font-weight:500;background:rgba(255,255,255,.85)}.pill.on{background:var(--charcoal);color:#fff;box-shadow:var(--soft)}
+.detail img.big{width:100%;border-radius:14px;max-height:80vh;object-fit:contain;background:var(--slate-p)}
+/* dashboard */
+.dash{display:flex;min-height:100vh;background:rgba(221,226,238,.6)}
+aside.side{width:250px;background:var(--charcoal);color:#fff;padding:16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+aside.side a,aside.side button.nav{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:rgba(255,255,255,.85);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;text-align:left;margin-bottom:4px}
+aside.side a:hover,aside.side button.nav:hover{background:rgba(255,255,255,.1)}aside.side a.on{background:rgba(255,255,255,.92);color:var(--charcoal);box-shadow:var(--soft)}
+.dmain{flex:1;min-width:0;padding:32px;max-width:1000px;margin:0 auto}
+.mbar{display:none}
+@media(max-width:900px){.dash{display:block}aside.side{position:fixed;left:0;top:0;z-index:50;transform:translateX(-100%);transition:.25s}aside.side.open{transform:none}.mbar{display:flex;position:sticky;top:0;z-index:40;background:var(--charcoal);color:#fff;justify-content:space-between;align-items:center;padding:10px 16px}.mbar button{background:none;border:0;color:#fff;font-size:24px}.dmain{padding:20px 16px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:18px}.stat small{color:var(--slate);font-size:12px;display:block;margin-top:8px}.stat b{font-size:30px}
+.two{display:grid;grid-template-columns:1fr 260px;gap:24px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.row{display:flex;gap:14px;align-items:center;padding:12px}.row img{width:76px;height:76px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.row .info{flex:1;min-width:0}.row .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:500;background:var(--slate-p);color:var(--navy)}.badge.pub{background:var(--navy);color:#fff}
+.ib{border:0;background:none;border-radius:999px;padding:8px;font-size:15px}.ib:hover{background:var(--slate-p)}
+.drop{border:2px dashed var(--slate);border-radius:18px;background:rgba(221,226,238,.4);padding:40px;text-align:center;width:100%;color:var(--charcoal)}.drop.over,.drop:hover{background:var(--slate-p)}
+.prev{position:relative;border:4px solid #fff;border-radius:16px;overflow:hidden;background:var(--slate-p);box-shadow:var(--soft)}.prev img{max-height:420px;width:100%;object-fit:contain}
+.prev .acts{position:absolute;right:10px;top:10px;display:flex;gap:8px}.prog{position:absolute;left:0;right:0;bottom:0;background:rgba(45,52,59,.85);padding:8px;color:#fff;font-size:12px;text-align:center}.prog i{display:block;height:6px;border-radius:9px;background:var(--accent);width:0;transition:.1s;margin-bottom:4px}
+.fg{display:grid;gap:18px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.tagbox{display:flex;flex-wrap:wrap;gap:8px;border:1px solid rgba(119,133,168,.5);background:rgba(255,255,255,.85);border-radius:12px;padding:8px}.tagbox input{flex:1;min-width:120px;border:0;outline:0;background:none;font:inherit;font-size:14px;padding:4px}
+.toasts{position:fixed;right:16px;top:16px;z-index:200;display:flex;flex-direction:column;gap:8px}
+.toast{color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;box-shadow:var(--shadow);animation:ti .25s both}.toast.ok{background:var(--navy)}.toast.err{background:var(--accent)}
+@keyframes ti{from{opacity:0;transform:translateY(-8px)}}
+.modal{position:fixed;inset:0;background:rgba(45,52,59,.6);backdrop-filter:blur(3px);z-index:150;display:flex;align-items:center;justify-content:center;padding:16px}.modal .card{padding:24px;max-width:380px;width:100%}
+.reveal{animation:fu .7s both}@keyframes fu{from{opacity:0;transform:translateY(14px)}}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}.login .card{padding:32px;width:100%;max-width:420px}
+.note{background:rgba(182,0,0,.08);color:var(--accent);border-radius:12px;padding:12px;font-size:13px}
+.tbl td{padding:10px 0;border-bottom:1px solid rgba(119,133,168,.2)}
+
+.hero .grid{grid-template-columns:1fr 1.3fr}
+.banner{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:var(--shadow);background:var(--navy);width:100%}
+.banner .sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;display:block}.banner .sl.on{opacity:1;visibility:visible}
+.banner img{width:100%;height:100%;object-fit:cover}
+.banner .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 14px;background:linear-gradient(transparent,rgba(45,52,59,.85));color:#fff}.banner .cap b{font-size:18px;display:block}.banner .cap small{opacity:.85}
+.nv{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--charcoal);font-size:18px;box-shadow:var(--soft)}.nv:hover{background:#fff}.nv.p{left:10px}.nv.n{right:10px}
+.dots{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);cursor:pointer}.dots i.on{background:#fff;width:22px;border-radius:9px}
+.ovr{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:14px;cursor:zoom-in;background:var(--slate-p)}
+.car{position:relative;aspect-ratio:1/1;max-width:620px;margin:0 auto;overflow:hidden;border-radius:16px;background:var(--slate-p);touch-action:pan-y;outline:0}
+.car .trk{display:flex;height:100%;transition:transform .35s ease}.car .trk img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.car .cnt{position:absolute;left:12px;top:12px;background:rgba(45,52,59,.75);color:#fff;border-radius:999px;padding:2px 12px;font-size:12px;z-index:3}
+.thumbs{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:10px;border:3px solid transparent;opacity:.65;cursor:pointer;transition:.2s}.thumbs img.on{border-color:var(--accent);opacity:1}
+.lbx{position:fixed;inset:0;background:rgba(20,24,30,.92);z-index:300;display:flex;align-items:center;justify-content:center}.lbx img{max-width:92vw;max-height:90vh;border-radius:8px}.lbx .x{position:absolute;right:16px;top:12px;background:none;border:0;color:#fff;font-size:30px}
+.cov{position:relative;aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:var(--soft);background:var(--slate-p)}.cov img{width:100%;height:100%;object-fit:cover}
+.cov .acts,.gal .acts{position:absolute;display:flex;gap:6px}.cov .acts{right:10px;top:10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.gal .it{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:var(--soft);background:var(--slate-p)}.gal .it img{width:100%;height:100%;object-fit:cover}
+.gal .it .acts{inset:auto 4px 4px 4px;justify-content:space-between}.gal .it .acts button{border:0;border-radius:8px;background:rgba(45,52,59,.8);color:#fff;font-size:12px;padding:3px 7px}
+.gal .it .no{position:absolute;left:6px;top:6px;background:var(--accent);color:#fff;border-radius:999px;font-size:11px;padding:0 8px}
+.gal .add{aspect-ratio:1/1;border:2px dashed var(--slate);border-radius:12px;background:rgba(221,226,238,.4);color:var(--navy);font-size:13px;font-weight:600}.gal .add:hover{background:var(--slate-p)}
+.hint{font-size:12px;color:var(--slate);margin-top:4px}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app"></div><div class="toasts" id="toasts"></div>
+<script>
+'use strict';
+/* ================= ARTSPACE — single-file portfolio + owner dashboard ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const PAW = '<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="28" rx="7" ry="9" transform="rotate(-20 12 28)"/><ellipse cx="26" cy="15" rx="7" ry="10" transform="rotate(-6 26 15)"/><ellipse cx="42" cy="15" rx="7" ry="10" transform="rotate(6 42 15)"/><ellipse cx="55" cy="28" rx="7" ry="9" transform="rotate(20 55 28)"/><path d="M32 31c-9 0-18 9-18 18 0 6 5 9 10 9 3 0 5-1 8-1s5 1 8 1c5 0 10-3 10-9 0-9-9-18-18-18z"/></svg>';
+const SCRIBBLE = '<svg class="under" viewBox="0 0 220 12" preserveAspectRatio="none"><path d="M2 8C40 2 90 10 130 5S200 3 218 6" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+
+/* ---------- storage (IndexedDB) ---------- */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('artspace', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('artworks', { keyPath: 'id' }); r.result.createObjectStore('kv'); };
+      r.onsuccess = () => { this.db = r.result; res(); }; r.onerror = () => rej(r.error);
+    });
+  },
+  tx(store, mode, fn) { return new Promise((res, rej) => { const t = this.db.transaction(store, mode); const out = fn(t.objectStore(store)); t.oncomplete = () => res(out && out.result); t.onerror = () => rej(t.error); }); },
+  all: () => DB.tx('artworks', 'readonly', s => s.getAll()),
+  put: a => DB.tx('artworks', 'readwrite', s => s.put(a)),
+  del: id => DB.tx('artworks', 'readwrite', s => s.delete(id)),
+  get: k => DB.tx('kv', 'readonly', s => s.get(k)),
+  set: (k, v) => DB.tx('kv', 'readwrite', s => s.put(v, k)),
+  clearAll: async () => { await DB.tx('artworks', 'readwrite', s => s.clear()); await DB.tx('kv', 'readwrite', s => s.clear()); },
+};
+const DEF = {
+  settings: { site_name: 'ARTSPACE', tagline: 'Draw · Create · Inspire', hero_title: 'Welcome to my portfolio', hero_subtitle: 'Your Art, Your Space, Your Identity.', accent: '#B60000', logo: '', per_page: 12 },
+  profile: { name: 'Artist', avatar: '', tagline: "I'm a digital artist who loves turning imagination into art.", bio: '', philosophy: '', skills: [], experience: '', email: '', socials: {} },
+  categories: [{ id: 'c1', name: 'Illustration' }, { id: 'c2', name: 'Character' }, { id: 'c3', name: 'Landscape' }, { id: 'c4', name: 'Digital Art' }],
+};
+let S = { artworks: [], settings: {}, profile: {}, categories: [], auth: null, drive: { url: '', token: '', enabled: false } };
+async function load() {
+  await DB.open();
+  S.artworks = await DB.all();
+  S.settings = { ...DEF.settings, ...((await DB.get('settings')) || {}) };
+  S.profile = { ...DEF.profile, ...((await DB.get('profile')) || {}) };
+  S.categories = (await DB.get('categories')) || DEF.categories;
+  S.auth = (await DB.get('auth')) || null;
+  S.drive = { url: '', token: '', enabled: false, ...((await DB.get('drive')) || {}) };
+  applyTheme();
+}
+const save = (k) => DB.set(k, S[k]);
+function applyTheme() {
+  const c = /^#[0-9a-f]{6}$/i.test(S.settings.accent) ? S.settings.accent : '#B60000';
+  document.documentElement.style.setProperty('--accent', c); document.title = S.settings.site_name;
+}
+const loggedIn = () => !!S.auth && sessionStorage.getItem('as_session') === S.auth.id;
+
+/* ---------- auth (single owner; PBKDF2 hashed password) ---------- */
+const b64 = u8 => btoa(String.fromCharCode(...u8)); const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function hashPw(pw, salt) {
+  if (!crypto.subtle) throw new Error('ต้องเปิดผ่าน https:// หรือ localhost หรือเปิดไฟล์โดยตรง (secure context)');
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return b64(new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: 150000 }, key, 256)));
+}
+async function register(email, pw) {
+  if (S.auth) throw new Error('ปิดการสมัครแล้ว: เว็บไซต์นี้มีเจ้าของแล้ว');
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  S.auth = { id: uid(), email: email.trim().toLowerCase(), salt: b64(salt), hash: await hashPw(pw, salt) };
+  await save('auth'); if (!S.profile.email) { S.profile.email = S.auth.email; await save('profile'); }
+  sessionStorage.setItem('as_session', S.auth.id);
+}
+async function login(email, pw) {
+  if (!S.auth || S.auth.email !== email.trim().toLowerCase() || (await hashPw(pw, unb64(S.auth.salt))) !== S.auth.hash) throw new Error('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+  sessionStorage.setItem('as_session', S.auth.id);
+}
+const logout = () => { sessionStorage.removeItem('as_session'); go('/'); };
+
+
+/* ---------- Google Drive backup via Apps Script (asks permission every time) ---------- */
+async function driveSend(body) {
+  const d = S.drive; if (!d.url) throw new Error('ยังไม่ได้ตั้งค่า URL ของ Apps Script');
+  const r = await fetch(d.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, token: d.token }) });
+  let j; try { j = await r.json(); } catch { throw new Error('ตอบกลับไม่ถูกต้อง — ตรวจ URL และการ Deploy (Who has access: Anyone)'); }
+  if (!j.ok) throw new Error(j.error === 'unauthorized' ? 'รหัสลับ (token) ไม่ตรงกับสคริปต์' : (j.error || 'ผิดพลาด'));
+  return j;
+}
+const siteBody = label => ({ action: 'site', label, profile: S.profile, settings: S.settings, categories: S.categories });
+async function syncPrompt(label, body) {
+  if (!S.drive.enabled || !S.drive.url) return;
+  if (!await confirmBox('บันทึกสำเนาลง Google Drive?', `${label} — ส่งสำเนาลง Drive และส่งอีเมลสรุป (ถ้าตั้งค่าไว้) ด้วยไหม?`, 'บันทึกลง Drive', { cancel: 'ข้าม', cls: 'dark' })) return toast('ok', 'ข้ามการบันทึกลง Drive');
+  try { toast('ok', '☁ กำลังส่งไป Drive…'); await driveSend(body); toast('ok', '☁ บันทึกลง Drive แล้ว'); }
+  catch (e) { toast('err', 'บันทึกลง Drive ไม่สำเร็จ: ' + e.message + ' (ข้อมูลในเว็บบันทึกแล้ว)'); }
+}
+
+/* ---------- ui helpers ---------- */
+function toast(type, text) { const d = document.createElement('div'); d.className = 'toast ' + type; d.textContent = text; $('#toasts').append(d); setTimeout(() => d.remove(), 4000); }
+function confirmBox(title, text, label = 'ลบ', opt = {}) {
+  return new Promise(res => {
+    const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<div class="card" role="alertdialog"><h3 style="color:${opt.cls ? 'var(--navy)' : 'var(--accent)'};margin-bottom:8px">${opt.cls ? '☁' : '⚠'} ${esc(title)}</h3><p style="font-size:14px">${esc(text)}</p><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><button class="btn outline" data-n>${esc(opt.cancel || 'ยกเลิก')}</button><button class="btn ${opt.cls || 'danger'}" data-y>${esc(label)}</button></div></div>`;
+    const done = v => { m.remove(); res(v); };
+    m.onclick = e => { if (e.target === m) done(false); }; $('[data-n]', m).onclick = () => done(false); $('[data-y]', m).onclick = () => done(true);
+    document.body.append(m);
+  });
+}
+function promptBox(title, val) {
+  return new Promise(res => { const m = document.createElement('div'); m.className = 'modal';
+    m.innerHTML = `<form class="card"><h3 style="margin-bottom:12px">${esc(title)}</h3><input class="field" value="${esc(val)}" maxlength="40"><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px"><button type="button" class="btn outline" data-n>ยกเลิก</button><button class="btn dark">บันทึก</button></div></form>`;
+    const done = v => { m.remove(); res(v); }; $('form', m).onsubmit = e => { e.preventDefault(); done($('input', m).value); }; $('[data-n]', m).onclick = () => done(null); m.onclick = e => { if (e.target === m) done(null); };
+    document.body.append(m); $('input', m).focus(); $('input', m).select(); });
+}
+const go = p => { location.hash = '#' + p; };
+const imgOf = a => a.image;
+const thumb = a => (a.gallery && a.gallery[0]) || a.image;
+let timers = [];
+const catName = id => (S.categories.find(c => c.id === id) || {}).name || '';
+const published = () => S.artworks.filter(a => a.status === 'published').sort((a, b) => b.created - a.created);
+const slugs = o => Object.entries(o || {}).filter(([, v]) => v);
+const socialHTML = () => `<div class="social">${slugs(S.profile.socials).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(k)}</a>`).join('')}${S.profile.email ? `<a href="mailto:${esc(S.profile.email)}">Email</a>` : ''}</div>`;
+const logoHTML = () => S.settings.logo ? `<img src="${esc(S.settings.logo)}" alt="" style="height:36px">` : `<span class="logo">${PAW}<span class="brush">${esc(S.settings.site_name)}</span></span>`;
+const rot = ['-1deg', '1deg', '-.5deg', '.8deg'];
+const cardHTML = (a, i = 0) => `<a class="art" style="--r:${rot[i % 4]}" href="#/artwork/${a.id}"><div class="im"><img src="${thumb(a)}" alt="${esc(a.title)}" loading="lazy"></div><h3>${esc(a.title)}</h3><p>${esc(catName(a.category))}</p></a>`;
+
+
+/* ---------- banner (16:9) / carousel (1:1) / lightbox ---------- */
+function bannerHTML(list) {
+  if (!list.length) return `<div class="banner" style="display:flex;align-items:center;justify-content:center;flex-direction:column;color:rgba(255,255,255,.7);gap:10px"><div style="width:70px">${PAW}</div><small>เพิ่มผลงานแล้วเลือก “แสดงเป็น Banner” ที่หลังบ้าน</small></div>`;
+  return `<div class="banner" id="bn">${list.map((a, i) => `<a class="sl ${i ? '' : 'on'}" href="#/artwork/${a.id}"><img src="${imgOf(a)}" alt="${esc(a.title)}"><div class="cap"><b>${esc(a.title)}</b><small>${esc(catName(a.category))}${a.gallery && a.gallery.length ? ' · ' + a.gallery.length + ' รูป' : ''}</small></div></a>`).join('')}
+  ${list.length > 1 ? `<button class="nv p" aria-label="prev">‹</button><button class="nv n" aria-label="next">›</button><div class="dots">${list.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>`;
+}
+function initBanner() {
+  const b = $('#bn'); if (!b) return; const sl = $$('.sl', b), dots = $$('.dots i', b); if (sl.length < 2) return; let i = 0;
+  const show = n => { i = (n + sl.length) % sl.length; sl.forEach((s, k) => s.classList.toggle('on', k === i)); dots.forEach((d, k) => d.classList.toggle('on', k === i)); };
+  $('.nv.p', b).onclick = () => show(i - 1); $('.nv.n', b).onclick = () => show(i + 1); dots.forEach((d, k) => d.onclick = () => show(k));
+  let paused = false; b.onmouseenter = () => paused = true; b.onmouseleave = () => paused = false;
+  timers.push(setInterval(() => { if (!paused) show(i + 1); }, 5000));
+}
+function openLightbox(imgs, start) {
+  let i = start; const m = document.createElement('div'); m.className = 'lbx';
+  m.innerHTML = '<button class="x" aria-label="close">×</button><button class="nv p">‹</button><img alt=""><button class="nv n">›</button>';
+  const img = $('img', m), many = imgs.length > 1; const draw = () => img.src = imgs[i];
+  const mv = d => { i = (i + d + imgs.length) % imgs.length; draw(); }, close = () => { m.remove(); removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); if (many && e.key === 'ArrowLeft') mv(-1); if (many && e.key === 'ArrowRight') mv(1); };
+  if (!many) $$('.nv', m).forEach(n => n.remove()); else { $('.nv.p', m).onclick = e => { e.stopPropagation(); mv(-1); }; $('.nv.n', m).onclick = e => { e.stopPropagation(); mv(1); }; }
+  $('.x', m).onclick = close; m.onclick = e => { if (e.target === m) close(); }; addEventListener('keydown', key); draw(); document.body.append(m);
+}
+function carouselHTML(imgs) {
+  return `<div class="car" id="car" tabindex="0" aria-label="gallery"><div class="trk">${imgs.map((s, k) => `<img src="${s}" alt="รูปที่ ${k + 1}" draggable="false">`).join('')}</div><span class="cnt"></span>${imgs.length > 1 ? '<button class="nv p" aria-label="prev">‹</button><button class="nv n" aria-label="next">›</button>' : ''}</div>
+  <div class="thumbs">${imgs.map((s, k) => `<img src="${s}" alt="" data-k="${k}">`).join('')}</div>`;
+}
+function initCarousel(imgs) {
+  const c = $('#car'); if (!c) return; let i = 0, x0 = null;
+  const show = n => { i = (n + imgs.length) % imgs.length; $('.trk', c).style.transform = `translateX(-${i * 100}%)`; $('.cnt', c).textContent = `${i + 1} / ${imgs.length}`; $$('.thumbs img').forEach((t, k) => t.classList.toggle('on', k === i)); };
+  if (imgs.length > 1) { $('.nv.p', c).onclick = () => show(i - 1); $('.nv.n', c).onclick = () => show(i + 1); }
+  $$('.thumbs img').forEach(t => t.onclick = () => show(+t.dataset.k));
+  c.onkeydown = e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
+  c.onpointerdown = e => { x0 = e.clientX; }; c.onpointerup = e => { if (x0 === null) return; const d = e.clientX - x0; x0 = null; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); else if (e.target.tagName === 'IMG') openLightbox(imgs, i); };
+  show(0);
+}
+
+/* ---------- public shell ---------- */
+function shell(inner, { hero = false } = {}) {
+  const app = $('#app');
+  app.innerHTML = `<header class="top"><div class="wrap"><a href="#/" aria-label="home">${logoHTML()}</a><button class="burger" aria-label="menu">☰</button>
+    <nav class="main"><a href="#/">Home</a><a href="#/about">About</a><a href="#/portfolio">Portfolio</a><a href="#/contact">Contact</a><a class="btn" href="#/${loggedIn() ? 'dashboard' : 'login'}">${loggedIn() ? 'Dashboard' : 'Login'}</a></nav></div></header>
+    <main>${inner}</main>
+    <footer class="foot"><div class="wrap"><span style="display:flex;gap:14px;align-items:center;color:#fff">${logoHTML()}<small style="color:var(--slate-l)">Let's create something beautiful together.</small></span>${socialHTML()}</div></footer>`;
+  $('.burger').onclick = () => $('nav.main').classList.toggle('open');
+  $$('nav.main a').forEach(a => a.onclick = () => $('nav.main').classList.remove('open'));
+}
+const banner = (t, sub = '') => `<div class="slash" style="padding:110px 0 54px;text-align:center"><h1 class="brush" style="font-size:48px">${t}</h1>${sub ? `<p style="color:var(--slate-p);margin-top:6px">${sub}</p>` : ''}</div>`;
+
+function viewHome() {
+  const feat = published().filter(a => a.featured); const works = (feat.length ? feat : published()).slice(0, 4);
+  const flagged = published().filter(a => a.banner); const bn = (flagged.length ? flagged : feat.length ? feat : published()).slice(0, 6);
+  shell(`<section class="hero slash"><div class="bgpaw" style="right:38%;top:90px;width:64px;transform:rotate(12deg)">${PAW}</div><div class="bgpaw" style="left:8%;bottom:30px;width:84px;transform:rotate(-12deg)">${PAW}</div>
+   <div class="wrap grid"><div class="reveal"><p style="font-size:18px;opacity:.9;margin-bottom:6px">${esc(S.settings.hero_title)}</p><h1 class="brush">${esc(S.settings.site_name)}</h1>${SCRIBBLE}
+   <p class="brush" style="font-size:20px;color:var(--slate-p);margin-top:14px">${esc(S.settings.tagline)}</p><p style="color:var(--slate-p);margin-top:14px;max-width:420px">${esc(S.settings.hero_subtitle)}</p>
+   <a class="btn light" style="margin-top:28px" href="#/portfolio">Explore My Works →</a></div>
+   <div class="reveal">${bannerHTML(bn)}</div></div></section>
+   <section class="s wrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px"><h2 class="sec brush" style="margin:0">Featured Works${SCRIBBLE}</h2><a href="#/portfolio" style="font-weight:600;font-size:14px">View All →</a></div>
+   ${works.length ? `<div class="grid4">${works.map(cardHTML).join('')}</div>` : `<div class="empty">ยังไม่มีผลงานที่เผยแพร่ — ${loggedIn() ? '<a href="#/dashboard/artworks/new"><u>เพิ่มผลงานชิ้นแรก</u></a>' : 'เจ้าของเว็บไซต์เข้าสู่ระบบเพื่อเพิ่มผลงานได้'}</div>`}</section>
+   <section class="s" style="background:rgba(255,255,255,.6)"><div class="wrap" style="display:flex;gap:32px;align-items:center;flex-wrap:wrap">${S.profile.avatar ? `<img src="${esc(S.profile.avatar)}" alt="" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid #fff;box-shadow:var(--shadow)">` : ''}
+   <div><h2 class="sec brush" style="margin-bottom:12px">About Me${SCRIBBLE}</h2><p style="font-size:18px;max-width:560px">${esc(S.profile.tagline || S.profile.bio.slice(0, 160))}</p><a class="btn dark" style="margin-top:20px" href="#/about">Learn More →</a></div></div></section>
+   <section class="s wrap" style="text-align:center"><h2 class="sec brush">Let's Work Together</h2><p style="color:var(--slate);margin-bottom:20px">สนใจร่วมงานหรือมีคำถาม ติดต่อได้ตามช่องทางด้านล่างเลยครับ</p>
+   ${S.profile.email ? `<a class="btn dark" href="mailto:${esc(S.profile.email)}">✉ ${esc(S.profile.email)}</a>` : ''}<div style="display:flex;justify-content:center;margin-top:20px">${socialHTML()}</div></section>`);
+  initBanner();
+}
+function viewPortfolio() {
+  const all = published(); const used = S.categories.filter(c => all.some(a => a.category === c.id)); let cat = 'all', q = '', shown = S.settings.per_page;
+  shell(`${banner('Portfolio', 'ผลงานทั้งหมดที่เผยแพร่แล้ว')}<div class="wrap" style="padding-top:44px;padding-bottom:64px"><div class="filters"><div class="chips" id="pills"></div><input class="field" id="q" placeholder="Search title or tag…" style="max-width:260px"></div><div id="list"></div><div style="text-align:center;margin-top:36px" id="more"></div></div>`);
+  const draw = () => {
+    $('#pills').innerHTML = [{ id: 'all', name: 'All' }, ...used].map(c => `<button class="pill ${cat === c.id ? 'on' : ''}" data-c="${c.id}">${esc(c.name)}</button>`).join('');
+    $$('#pills .pill').forEach(b => b.onclick = () => { cat = b.dataset.c; shown = S.settings.per_page; draw(); });
+    const l = all.filter(a => (cat === 'all' || a.category === cat) && (!q || a.title.toLowerCase().includes(q) || a.tags.some(t => t.toLowerCase().includes(q))));
+    $('#list').innerHTML = l.length ? `<div class="grid4">${l.slice(0, shown).map(cardHTML).join('')}</div>` : '<div class="empty">ยังไม่มีผลงานในหมวดนี้</div>';
+    $('#more').innerHTML = shown < l.length ? '<button class="btn dark">Load more</button>' : ''; if ($('#more button')) $('#more button').onclick = () => { shown += S.settings.per_page; draw(); };
+  };
+  $('#q').oninput = e => { q = e.target.value.toLowerCase(); shown = S.settings.per_page; draw(); }; draw();
+}
+function viewArtwork(id) {
+  const a = published().find(x => x.id === id); if (!a) return shell(`${banner('404')}<div class="wrap" style="padding:40px 0"><div class="empty">ไม่พบผลงานนี้ <a href="#/portfolio"><u>กลับไป Portfolio</u></a></div></div>`);
+  const rel = published().filter(x => x.id !== a.id && (x.category === a.category || x.tags.some(t => a.tags.includes(t)))).slice(0, 4); const gal = a.gallery || [];
+  shell(`<div class="slash" style="padding:96px 0 64px;min-height:100vh"><div class="wrap" style="max-width:940px"><a href="#/portfolio" style="font-size:14px;opacity:.9">← Back to Portfolio</a>
+  <article class="card" style="padding:18px;margin-top:14px;color:var(--charcoal)"><img class="ovr" id="ovr" src="${imgOf(a)}" alt="${esc(a.title)}"><div style="padding:22px 6px 8px"><h1 style="font-size:30px">${esc(a.title)}</h1>
+  <p style="color:var(--slate);font-size:14px;margin-top:6px">${[catName(a.category) && '📁 ' + esc(catName(a.category)), a.date && '📅 ' + esc(a.date.slice(0, 4)), a.tools.length && '🛠 ' + esc(a.tools.join(', '))].filter(Boolean).join(' &nbsp; ')}</p>
+  ${a.description ? `<p style="margin-top:16px;white-space:pre-line">${esc(a.description)}</p>` : ''}<div class="chips" style="margin-top:18px">${a.tags.map(t => `<span class="chip">#${esc(t)}</span>`).join('')}</div></div>
+  ${gal.length ? `<h2 class="brush" style="font-size:26px;color:var(--navy);margin:18px 6px 14px">Gallery <small style="font-family:Inter;font-size:13px;color:var(--slate)">${gal.length} รูป — เลื่อนดูได้</small></h2>${carouselHTML(gal)}` : ''}</article>
+  ${rel.length ? `<h2 class="brush" style="font-size:30px;margin:44px 0 18px">Related Works</h2><div class="grid4">${rel.map(cardHTML).join('')}</div>` : ''}</div></div>`);
+  $('#ovr').onclick = () => openLightbox([imgOf(a)], 0); initCarousel(gal);
+  document.title = a.title + ' · ' + S.settings.site_name;
+}
+function viewAbout() {
+  const p = S.profile;
+  shell(`${banner('About Me')}<div class="wrap" style="max-width:760px;padding-top:44px;padding-bottom:64px"><div class="card" style="padding:32px"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">${p.avatar ? `<img src="${esc(p.avatar)}" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:var(--shadow)">` : ''}<div><h2>${esc(p.name)}</h2><p style="color:var(--slate)">${esc(p.tagline)}</p></div></div>
+  ${p.bio ? `<p style="margin-top:22px;white-space:pre-line">${esc(p.bio)}</p>` : ''}${p.philosophy ? `<h3 class="brush" style="color:var(--navy);margin:26px 0 10px;font-size:22px">Philosophy</h3><p style="white-space:pre-line">${esc(p.philosophy)}</p>` : ''}${p.skills.length ? `<h3 class="brush" style="color:var(--navy);margin:26px 0 10px;font-size:22px">Skills</h3><div class="chips">${p.skills.map(s => `<span class="chip" style="background:var(--navy);color:#fff;padding:5px 14px;font-size:13px">${esc(s)}</span>`).join('')}</div>` : ''}
+  ${p.experience ? `<h3 class="brush" style="color:var(--navy);margin:26px 0 10px;font-size:22px">Experience</h3><p style="white-space:pre-line">${esc(p.experience)}</p>` : ''}</div></div>`);
+}
+function viewContact() {
+  shell(`${banner('Contact')}<div class="wrap" style="max-width:560px;padding-top:44px;padding-bottom:64px"><div class="card" style="padding:40px;text-align:center"><p style="margin-bottom:20px">สนใจร่วมงานหรืออยากพูดคุย ติดต่อได้เลยครับ</p>${S.profile.email ? `<form id="cf" class="fg" style="text-align:left"><input class="field" name="n" placeholder="ชื่อของคุณ" required><textarea class="field" name="m" rows="4" placeholder="ข้อความ / รายละเอียดงาน" required></textarea><button class="btn dark">✉ ส่งอีเมลถึง ${esc(S.profile.email)}</button></form>` : '<p style="color:var(--slate)">ยังไม่ได้ตั้งค่าข้อมูลติดต่อ</p>'}<div style="display:flex;justify-content:center;margin-top:24px">${socialHTML()}</div></div></div>`);
+  if ($('#cf')) $('#cf').onsubmit = e => { e.preventDefault(); const f = e.target; location.href = 'mailto:' + S.profile.email + '?subject=' + encodeURIComponent('ติดต่อจาก ' + f.n.value) + '&body=' + encodeURIComponent(f.m.value); };
+}
+function viewLogin() {
+  if (loggedIn()) return go('/dashboard');
+  const reg = !S.auth;
+  $('#app').innerHTML = `<div class="login slash"><form class="card" style="color:var(--charcoal)" id="f"><a href="#/" style="display:flex;justify-content:center;margin-bottom:20px"><span class="logo" style="color:var(--charcoal)">${PAW}<span class="brush">${esc(S.settings.site_name)}</span></span></a>
+  <h2 style="text-align:center;font-size:20px;margin-bottom:6px">${reg ? 'สร้างบัญชีเจ้าของเว็บไซต์' : 'เข้าสู่ระบบเจ้าของเว็บไซต์'}</h2>${reg ? '<p style="text-align:center;font-size:12px;color:var(--slate);margin-bottom:12px">ลงทะเบียนได้ครั้งเดียว เมื่อสร้างแล้วระบบจะปิดการสมัครอัตโนมัติ</p>' : '<div style="height:12px"></div>'}
+  <div class="fg"><div><label class="l">Email</label><input class="field" type="email" name="e" required autocomplete="username"></div><div><label class="l">Password</label><input class="field" type="password" name="p" required minlength="${reg ? 8 : 1}" autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
+  ${reg ? '<div><label class="l">Confirm password</label><input class="field" type="password" name="c" required autocomplete="new-password"></div>' : ''}<div class="note" id="err" hidden></div><button class="btn dark">${reg ? 'Create owner account' : 'Login'}</button></div></form></div>`;
+  $('#f').onsubmit = async ev => {
+    ev.preventDefault(); const f = ev.target, err = $('#err'); err.hidden = true;
+    try {
+      if (reg) { if (f.p.value.length < 8) throw new Error('รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร'); if (f.p.value !== f.c.value) throw new Error('รหัสผ่านยืนยันไม่ตรงกัน'); await register(f.e.value, f.p.value); } else await login(f.e.value, f.p.value);
+      go('/dashboard');
+    } catch (e) { err.textContent = e.message; err.hidden = false; }
+  };
+}
+
+/* ---------- dashboard ---------- */
+const NAV = [['/dashboard', '🏠', 'Dashboard'], ['/dashboard/artworks', '🖼', 'My Artworks'], ['/dashboard/categories', '🗂', 'Categories'], ['/dashboard/profile', '👤', 'Profile'], ['/dashboard/settings', '⚙', 'Settings']];
+function dshell(path, title, sub, inner, right = '') {
+  $('#app').innerHTML = `<div class="mbar"><span class="logo" style="font-size:20px">${PAW}<span class="brush">${esc(S.settings.site_name)}</span></span><button id="mb">☰</button></div><div class="dash"><aside class="side"><a href="#/" style="margin-bottom:24px;padding:8px 12px"><span class="logo">${PAW}<span class="brush">${esc(S.settings.site_name)}</span></span></a>
+  ${NAV.map(([h, i, l]) => `<a href="#${h}" class="${(h === '/dashboard' ? path === h : path.startsWith(h)) ? 'on' : ''}">${i} ${l}</a>`).join('')}<div style="margin-top:auto"><a href="#/" target="_blank">↗ View Website</a><button class="nav" id="lo">⎋ Logout</button></div></aside>
+  <main class="dmain"><div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:24px"><div><h1 class="brush" style="font-size:38px">${title}</h1>${SCRIBBLE}${sub ? `<p style="font-size:14px;color:var(--slate)">${sub}</p>` : ''}</div>${right}</div>${inner}</main></div>`;
+  $('#mb').onclick = () => $('aside.side').classList.toggle('open'); $$('aside.side a').forEach(a => a.addEventListener('click', () => $('aside.side').classList.remove('open'))); $('#lo').onclick = logout;
+}
+const ago = t => { const m = Math.floor((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + 'm ago'; const h = Math.floor(m / 60); if (h < 24) return h + 'h ago'; const d = Math.floor(h / 24); return d < 7 ? d + 'd ago' : Math.floor(d / 7) + 'w ago'; };
+
+function sampleSVG(i) {
+  const pal = [['#343F69', '#7785A8', '#F1F1EF'], ['#2D343B', '#7785A8', '#DDE2EE'], ['#4a5784', '#A9B3CB', '#B60000'], ['#7785A8', '#343F69', '#F1F1EF']][i % 4];
+  const bld = Array.from({ length: 9 }, (_, k) => { const h = 80 + ((k * 53 + i * 37) % 160); return `<rect x="${20 + k * 40}" y="${400 - h}" width="30" height="${h}" fill="${pal[0]}" opacity="${.5 + (k % 3) * .2}"/>`; }).join('');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="${110 + i * 60}" cy="120" r="50" fill="#fff" opacity=".85"/><ellipse cx="90" cy="200" rx="90" ry="22" fill="#fff" opacity=".6"/><ellipse cx="300" cy="170" rx="70" ry="18" fill="#fff" opacity=".5"/>${bld}<rect y="400" width="400" height="100" fill="${pal[0]}"/><path d="M0 430 Q100 410 200 430 T400 430" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="3"/></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+function viewDash() {
+  const w = [...S.artworks].sort((a, b) => b.updated - a.updated), pub = w.filter(a => a.status === 'published').length;
+  const q = [['/dashboard/artworks/new', '＋', 'Add New Artwork'], ['/dashboard/profile', '✎', 'Edit Profile'], ['/dashboard/settings', '🛠', 'Customize Site'], ['/', '↗', 'View Website']];
+  dshell('/dashboard', 'Dashboard', 'Welcome back, Artist!', `<div class="stats">${[['🎨', 'Total Artworks', w.length], ['✅', 'Published', pub], ['📄', 'Drafts', w.length - pub], ['🗓', 'Last Update', w[0] ? ago(w[0].updated) : '—']].map(([i, l, v]) => `<div class="card stat"><span style="font-size:26px">${i}</span><small>${l}</small><b>${v}</b></div>`).join('')}</div>
+  <a class="btn dark" style="width:100%;margin-top:18px;padding:13px" href="#/dashboard/artworks/new">＋ Upload New Artwork</a>
+  <div class="two" style="margin-top:28px"><section><div style="display:flex;justify-content:space-between;margin-bottom:12px"><b>Recent Works</b><a href="#/dashboard/artworks" style="font-size:14px;color:var(--navy)">View All →</a></div>
+  ${w.length ? `<div class="grid4" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${w.slice(0, 3).map(a => `<a class="card" style="padding:8px" href="#/dashboard/artworks/${a.id}/edit"><img src="${thumb(a)}" alt="" style="aspect-ratio:1;object-fit:cover;border-radius:12px;width:100%"><b style="display:block;font-size:14px;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(a.title)}</b><small style="color:var(--slate)">${a.status === 'published' ? 'Published' : 'Draft'} · ${ago(a.updated)}</small></a>`).join('')}</div>` : `<div class="empty">ยังไม่มีผลงาน<br><button class="btn outline" id="sample" style="margin-top:14px">โหลดผลงานตัวอย่าง 4 ชิ้น</button></div>`}</section>
+  <section><b style="display:block;margin-bottom:12px">Quick Actions</b><div style="display:grid;gap:8px">${q.map(([h, i, l]) => `<a class="card" style="padding:12px 16px;font-size:14px;font-weight:500" href="#${h}">${i} &nbsp;${l}</a>`).join('')}</div></section></div>`);
+  const s = $('#sample'); if (s) s.onclick = async () => {
+    const names = [['Cityscape', 'c3'], ['Moonlight', 'c1'], ['Dreamscape', 'c4'], ['Blue Hour', 'c3']];
+    for (let i = 0; i < 4; i++) { const t = Date.now() - i * 3600000; await DB.put({ id: uid(), title: names[i][0], description: 'ผลงานตัวอย่าง — ลบหรือแก้ไขได้ที่ My Artworks', category: names[i][1], tags: ['sample', 'digital'], tools: ['Procreate'], image: sampleSVG(i), gallery: Array.from({ length: 6 }, (_, k) => sampleSVG(i + k)), status: 'published', featured: i < 4, banner: i < 3, date: new Date().toISOString().slice(0, 10), created: t, updated: t }); }
+    S.artworks = await DB.all(); toast('ok', 'เพิ่มผลงานตัวอย่างแล้ว'); viewDash();
+  };
+}
+function viewList() {
+  let q = '', cat = '', st = '';
+  dshell('/dashboard/artworks', 'My Artworks', '', `<div style="display:grid;grid-template-columns:1fr 180px 160px;gap:12px;margin-bottom:18px" id="flt"><input class="field" id="q" placeholder="🔍 Search by title…"><select class="field" id="cat"><option value="">All categories</option>${S.categories.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><select class="field" id="st"><option value="">All status</option><option value="published">Published</option><option value="draft">Draft</option></select></div><div id="rows"></div>`, '<a class="btn dark" href="#/dashboard/artworks/new">＋ Add New</a>');
+  if (innerWidth < 700) $('#flt').style.gridTemplateColumns = '1fr';
+  const draw = () => {
+    const l = S.artworks.filter(a => (!q || a.title.toLowerCase().includes(q)) && (!cat || a.category === cat) && (!st || a.status === st)).sort((a, b) => b.created - a.created);
+    $('#rows').innerHTML = l.length ? l.map(a => `<div class="card row" style="margin-bottom:12px"><img src="${thumb(a)}" alt=""><div class="info"><b>${a.featured ? '★ ' : ''}${esc(a.title)}</b><small style="color:var(--slate)">${esc(catName(a.category) || 'No category')} · ${new Date(a.updated).toLocaleDateString('th-TH')}</small><br><span class="badge ${a.status === 'published' ? 'pub' : ''}">${a.status === 'published' ? 'Published' : 'Draft'}</span></div>
+      <button class="ib" data-t="${a.id}" title="${a.status === 'published' ? 'Unpublish' : 'Publish'}">${a.status === 'published' ? '🙈' : '👁'}</button><a class="ib" href="#/dashboard/artworks/${a.id}/edit" title="Edit">✎</a><button class="ib" style="color:var(--accent)" data-d="${a.id}" title="Delete">🗑</button></div>`).join('') : '<div class="empty">ไม่พบผลงาน</div>';
+    $$('[data-t]').forEach(b => b.onclick = async () => { const a = S.artworks.find(x => x.id === b.dataset.t); a.status = a.status === 'published' ? 'draft' : 'published'; a.updated = Date.now(); await DB.put(a); toast('ok', a.status === 'published' ? 'เผยแพร่แล้ว' : 'เปลี่ยนเป็นฉบับร่างแล้ว'); draw(); await syncPrompt(`${a.status === 'published' ? 'เผยแพร่' : 'เปลี่ยนเป็นฉบับร่าง'} “${a.title}”`, { action: 'upsert', label: a.title, artwork: a }); });
+    $$('[data-d]').forEach(b => b.onclick = async () => { const a = S.artworks.find(x => x.id === b.dataset.d); if (await confirmBox('ลบผลงานนี้?', `“${a.title}” และไฟล์ภาพจะถูกลบถาวร ไม่สามารถกู้คืนได้`)) { await DB.del(a.id); S.artworks = S.artworks.filter(x => x !== a); toast('ok', 'ลบผลงานเรียบร้อย'); draw(); await syncPrompt(`ลบ “${a.title}”`, { action: 'delete', label: a.title, id: a.id, title: a.title }); } });
+  };
+  $('#q').oninput = e => { q = e.target.value.toLowerCase(); draw(); }; $('#cat').onchange = e => { cat = e.target.value; draw(); }; $('#st').onchange = e => { st = e.target.value; draw(); }; draw();
+}
+
+/* image processing: validate, read with progress, downscale */
+const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+function readImage(file, onProg, opt = {}) {
+  return new Promise((res, rej) => {
+    if (!OK_TYPES.includes(file.type)) return rej(new Error('รองรับเฉพาะไฟล์ JPG, JPEG, PNG และ WEBP'));
+    if (file.size > 10 * 1024 * 1024) return rej(new Error('ไฟล์ใหญ่เกิน 10MB'));
+    const r = new FileReader(); r.onprogress = e => e.lengthComputable && onProg(Math.round(e.loaded / e.total * 90));
+    r.onerror = () => rej(new Error('อ่านไฟล์ไม่สำเร็จ'));
+    r.onload = () => { const im = new Image(); im.onerror = () => rej(new Error('ไฟล์ภาพเสียหาย'));
+      im.onload = () => { const c = document.createElement('canvas');
+        if (opt.ratio) { const W = opt.out, H = Math.round(W / opt.ratio); let sw = im.width, sh = sw / opt.ratio; if (sh > im.height) { sh = im.height; sw = sh * opt.ratio; } const sx = (im.width - sw) / 2, sy = (im.height - sh) / 2; c.width = Math.min(W, Math.round(sw)); c.height = Math.round(c.width / opt.ratio); c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height); }
+        else { const m = 1800, k = Math.min(1, m / Math.max(im.width, im.height)); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); }
+        let out = c.toDataURL('image/webp', .86); if (!out.startsWith('data:image/webp')) out = c.toDataURL('image/jpeg', .88); onProg(100); res(out); };
+      im.src = r.result; };
+    r.readAsDataURL(file);
+  });
+}
+function tagInput(root, values, ph) {
+  root.innerHTML = '<div class="tagbox"><span class="chips"></span><input placeholder="' + ph + '"></div>'; const box = $('.chips', root), inp = $('input', root);
+  const draw = () => { box.innerHTML = values.map((t, i) => `<span class="chip">${esc(t)}<button type="button" data-i="${i}" aria-label="remove">×</button></span>`).join(''); $$('button', box).forEach(b => b.onclick = () => { values.splice(+b.dataset.i, 1); draw(); }); };
+  const add = () => { const t = inp.value.trim().replace(/^#/, ''); if (t && !values.includes(t)) values.push(t); inp.value = ''; draw(); };
+  inp.onkeydown = e => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); } }; inp.onblur = add; draw();
+}
+function viewForm(id) {
+  const ex = id ? S.artworks.find(a => a.id === id) : null; if (id && !ex) return go('/dashboard/artworks');
+  const MAXG = 10, MING = 5;
+  const st = { cover: ex ? ex.image : '', gal: ex && ex.gallery ? [...ex.gallery] : [], tags: ex ? [...ex.tags] : [], tools: ex ? [...ex.tools] : [] };
+  dshell('/dashboard/artworks', ex ? 'Edit Artwork' : 'Add Artwork', ex ? '' : 'Share your creativity with the world', `<form class="card fg" id="f" style="padding:24px"><div><label class="l">ภาพรวมของงาน (Banner) · สัดส่วน 16:9 <span style="color:var(--accent)">*</span></label><div id="cov"></div><p class="hint">ใช้เป็น Banner หน้าแรกและภาพหลักหน้าผลงาน — ระบบครอปจากกึ่งกลางภาพให้เป็น 16:9 อัตโนมัติ</p></div>
+  <div><label class="l">แกลเลอรี่แยกย่อย · สัดส่วน 1:1 · ${MING}–${MAXG} รูป <span id="gc" style="color:var(--slate);font-weight:400"></span></label><div id="gal" class="gal"></div><p class="hint">เลือกได้ทีละหลายรูป ระบบครอปจากกึ่งกลางเป็นสี่เหลี่ยมจัตุรัส · รูปที่ 1 ใช้เป็นภาพปกการ์ด · Publish ต้องมีอย่างน้อย ${MING} รูป (Save Draft ได้ไม่จำกัด)</p></div>
+  <input type="file" id="cfile" hidden accept="image/jpeg,image/png,image/webp"><input type="file" id="gfile" hidden multiple accept="image/jpeg,image/png,image/webp">
+  <div><label class="l">Title <span style="color:var(--accent)">*</span></label><input class="field" name="title" maxlength="160" placeholder="Artwork title…" value="${esc(ex?.title)}"></div>
+  <div class="g2"><div><label class="l">Category</label><select class="field" name="category"><option value="">— ไม่ระบุ —</option>${S.categories.map(c => `<option value="${c.id}" ${ex?.category === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div><div><label class="l">Date created</label><input class="field" type="date" name="date" value="${esc(ex?.date || new Date().toISOString().slice(0, 10))}"></div></div>
+  <div><label class="l">Description</label><textarea class="field" name="description" rows="4" placeholder="Tell us about this artwork…">${esc(ex?.description)}</textarea></div>
+  <div><label class="l">Tags</label><div id="tags"></div></div><div><label class="l">Tools used</label><div id="tools"></div></div>
+  <label style="font-size:14px"><input type="checkbox" name="banner" ${ex?.banner ? 'checked' : ''}> แสดงเป็น Banner หน้าแรก (สไลด์ 16:9)</label>
+  <label style="font-size:14px"><input type="checkbox" name="featured" ${ex?.featured ? 'checked' : ''}> แสดงใน Featured Works หน้าแรก</label>
+  <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid rgba(119,133,168,.25);padding-top:18px"><a class="btn outline" href="#/dashboard/artworks">Cancel</a><button type="button" class="btn outline" data-s="draft">Save Draft</button><button type="button" class="btn dark" data-s="published">Publish Artwork →</button></div></form>`);
+  let dirty = false; $('#f').addEventListener('input', () => dirty = true); const bu = e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } }; addEventListener('beforeunload', bu);
+  const off = () => { dirty = false; removeEventListener('beforeunload', bu); removeEventListener('hashchange', off); }; addEventListener('hashchange', off);
+  tagInput($('#tags'), st.tags, '+ Add tag (Enter)'); tagInput($('#tools'), st.tools, 'เช่น Procreate, Photoshop');
+  const cfile = $('#cfile'), gfile = $('#gfile');
+  /* cover */
+  const drawCov = () => {
+    $('#cov').innerHTML = st.cover ? `<div class="cov"><img src="${st.cover}" alt="cover"><div class="acts"><button type="button" class="btn light" id="crep" style="padding:7px 14px">⟳ Replace</button><button type="button" class="btn danger" id="crm" style="padding:7px 14px">🗑 Delete</button></div></div>`
+      : `<button type="button" class="drop cov" id="cdrop" style="display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:30px">☁</div><b style="font-size:14px">Drag &amp; drop ภาพรวมงาน (16:9) หรือคลิกเลือกไฟล์</b><div class="hint">JPG, PNG, WEBP (Max 10MB)</div></button>`;
+    const d = $('#cdrop'); if (d) { d.onclick = () => cfile.click(); d.ondragover = e => { e.preventDefault(); d.classList.add('over'); }; d.ondragleave = () => d.classList.remove('over'); d.ondrop = e => { e.preventDefault(); pickCover(e.dataTransfer.files[0]); }; }
+    if ($('#crep')) { $('#crep').onclick = () => cfile.click(); $('#crm').onclick = () => { st.cover = ''; dirty = true; drawCov(); }; }
+  };
+  async function pickCover(f) {
+    if (!f) return; dirty = true; const hold = st.cover; st.cover = ''; drawCov();
+    $('#cdrop').innerHTML = '<b>กำลังอัปโหลด… <span id="cpc">0</span>%</b><div style="height:6px;width:60%;background:#fff;border-radius:9px;margin-top:10px"><div id="cbar" style="height:100%;width:0;background:var(--accent);border-radius:9px"></div></div>';
+    try { st.cover = await readImage(f, p => { $('#cpc') && ($('#cpc').textContent = p); $('#cbar') && ($('#cbar').style.width = p + '%'); }, { ratio: 16 / 9, out: 1600 }); toast('ok', 'อัปโหลดภาพรวมสำเร็จ'); } catch (e) { st.cover = hold; toast('err', e.message); }
+    drawCov(); cfile.value = '';
+  }
+  cfile.onchange = () => pickCover(cfile.files[0]);
+  /* gallery */
+  let busy = '';
+  const drawGal = () => {
+    $('#gc').textContent = `(${st.gal.length}/${MAXG})`;
+    $('#gal').innerHTML = st.gal.map((src, i) => `<div class="it"><img src="${src}" alt=""><span class="no">${i + 1}</span><div class="acts"><span><button type="button" data-l="${i}" aria-label="left">◀</button> <button type="button" data-r="${i}" aria-label="right">▶</button></span><button type="button" data-x="${i}" aria-label="remove">🗑</button></div></div>`).join('')
+      + (busy ? `<div class="add" style="display:flex;align-items:center;justify-content:center;text-align:center">${busy}</div>` : st.gal.length < MAXG ? '<button type="button" class="add" id="gadd">＋ เพิ่มรูป<br>(1:1)</button>' : '');
+    if ($('#gadd')) $('#gadd').onclick = () => gfile.click();
+    const sw = (i, j) => { if (j < 0 || j >= st.gal.length) return; [st.gal[i], st.gal[j]] = [st.gal[j], st.gal[i]]; dirty = true; drawGal(); };
+    $$('[data-l]').forEach(b => b.onclick = () => sw(+b.dataset.l, +b.dataset.l - 1)); $$('[data-r]').forEach(b => b.onclick = () => sw(+b.dataset.r, +b.dataset.r + 1));
+    $$('[data-x]').forEach(b => b.onclick = () => { st.gal.splice(+b.dataset.x, 1); dirty = true; drawGal(); });
+  };
+  async function addGal(files) {
+    files = [...files]; if (!files.length) return; const room = MAXG - st.gal.length;
+    if (room <= 0) return toast('err', `ใส่ได้สูงสุด ${MAXG} รูป`); if (files.length > room) { toast('err', `ใส่ได้อีก ${room} รูป — ระบบจะใช้ ${room} รูปแรก`); files = files.slice(0, room); }
+    dirty = true; let done = 0;
+    for (const f of files) { busy = `กำลังอัปโหลด ${done + 1}/${files.length}…`; drawGal(); try { st.gal.push(await readImage(f, () => { }, { ratio: 1, out: 1200 })); } catch (e) { toast('err', `${f.name}: ${e.message}`); } done++; }
+    busy = ''; drawGal(); toast('ok', 'เพิ่มรูปแกลเลอรี่แล้ว'); gfile.value = '';
+  }
+  gfile.onchange = () => addGal(gfile.files);
+  const gl = $('#gal'); gl.ondragover = e => e.preventDefault(); gl.ondrop = e => { e.preventDefault(); addGal(e.dataTransfer.files); };
+  drawCov(); drawGal();
+  $$('[data-s]').forEach(b => b.onclick = async () => {
+    const f = $('#f'), title = f.title.value.trim(), pub = b.dataset.s === 'published';
+    if (!title) return toast('err', 'กรุณากรอกชื่อผลงาน'); if (!st.cover) return toast('err', 'กรุณาอัปโหลดภาพรวมของงาน (16:9)');
+    if (pub && st.gal.length < MING) return toast('err', `Publish ต้องมีรูปแกลเลอรี่อย่างน้อย ${MING} รูป (ตอนนี้ ${st.gal.length}) — หรือกด Save Draft`);
+    const now = Date.now(), a = { ...(ex || { id: uid(), created: now }), title, description: f.description.value.trim(), category: f.category.value, tags: st.tags, tools: st.tools, image: st.cover, gallery: st.gal, status: b.dataset.s, featured: f.featured.checked, banner: f.banner.checked, date: f.date.value, updated: now };
+    try { await DB.put(a); S.artworks = await DB.all(); toast('ok', pub ? 'เผยแพร่ผลงานเรียบร้อย' : 'บันทึกฉบับร่างเรียบร้อย'); await syncPrompt(`${ex ? 'แก้ไข' : 'เพิ่ม'}ผลงาน “${a.title}” (${pub ? 'เผยแพร่' : 'ฉบับร่าง'})`, { action: 'upsert', label: a.title, artwork: a }); go('/dashboard/artworks'); } catch (e) { toast('err', 'บันทึกไม่สำเร็จ: พื้นที่เก็บข้อมูลของเบราว์เซอร์อาจเต็ม'); }
+  });
+}
+function viewCats() {
+  const draw = () => {
+    const cnt = id => S.artworks.filter(a => a.category === id).length;
+    $('#cl').innerHTML = S.categories.length ? S.categories.map(c => `<div class="row" style="border-bottom:1px solid rgba(119,133,168,.2)"><span class="info"><b>${esc(c.name)}</b></span><small style="color:var(--slate)">${cnt(c.id)} works</small><button class="ib" data-u="${c.id}" title="Move up">▲</button><button class="ib" data-w="${c.id}" title="Move down">▼</button><button class="ib" data-e="${c.id}">✎</button><button class="ib" style="color:var(--accent)" data-d="${c.id}">🗑</button></div>`).join('') : '<div class="empty">ยังไม่มีหมวดหมู่</div>';
+    $$('[data-e]').forEach(b => b.onclick = async () => { const c = S.categories.find(x => x.id === b.dataset.e); const n = await promptBox('แก้ไขชื่อหมวดหมู่', c.name); if (n && n.trim()) { if (S.categories.some(x => x !== c && x.name.toLowerCase() === n.trim().toLowerCase())) return toast('err', 'มีหมวดหมู่นี้อยู่แล้ว'); c.name = n.trim(); await save('categories'); toast('ok', 'แก้ไขแล้ว'); draw(); await syncPrompt(`แก้ไขหมวดหมู่ “${c.name}”`, siteBody('แก้ไขหมวดหมู่ ' + c.name)); } });
+    const mv = d => async b => { const i = S.categories.findIndex(x => x.id === (b.dataset.u || b.dataset.w)), j = i + d; if (j < 0 || j >= S.categories.length) return; [S.categories[i], S.categories[j]] = [S.categories[j], S.categories[i]]; await save('categories'); draw(); };
+    $$('[data-u]').forEach(b => b.onclick = () => mv(-1)(b)); $$('[data-w]').forEach(b => b.onclick = () => mv(1)(b));
+    $$('[data-d]').forEach(b => b.onclick = async () => { const c = S.categories.find(x => x.id === b.dataset.d); if (await confirmBox('ลบหมวดหมู่?', `ลบ “${c.name}” — ผลงาน ${cnt(c.id)} ชิ้นในหมวดนี้จะกลายเป็น “ไม่ระบุหมวดหมู่” (ไม่ถูกลบ)`)) { for (const a of S.artworks.filter(a => a.category === c.id)) { a.category = ''; await DB.put(a); } S.categories = S.categories.filter(x => x !== c); await save('categories'); toast('ok', 'ลบหมวดหมู่แล้ว'); draw(); await syncPrompt(`ลบหมวดหมู่ “${c.name}”`, siteBody('ลบหมวดหมู่ ' + c.name)); } });
+  };
+  dshell('/dashboard/categories', 'Categories', 'จัดการประเภทของผลงาน', `<div class="card" style="padding:20px;max-width:640px"><form id="cf" style="display:flex;gap:12px;margin-bottom:12px"><input class="field" name="n" placeholder="ชื่อหมวดหมู่ใหม่…" maxlength="40"><button class="btn dark" style="flex-shrink:0">＋ Add</button></form><div id="cl"></div></div>`);
+  $('#cf').onsubmit = async e => { e.preventDefault(); const n = e.target.n.value.trim(); if (!n) return; if (S.categories.some(c => c.name.toLowerCase() === n.toLowerCase())) return toast('err', 'มีหมวดหมู่นี้อยู่แล้ว'); S.categories.push({ id: uid(), name: n }); await save('categories'); e.target.reset(); toast('ok', 'เพิ่มหมวดหมู่แล้ว'); draw(); await syncPrompt(`เพิ่มหมวดหมู่ “${n}”`, siteBody('เพิ่มหมวดหมู่ ' + n)); }; draw();
+}
+function viewProfile() {
+  const p = S.profile, NET = ['instagram', 'x', 'youtube', 'facebook', 'github', 'discord', 'website']; let avatar = p.avatar;
+  dshell('/dashboard/profile', 'Profile', '', `<form class="card fg" id="f" style="padding:24px;max-width:700px"><div style="display:flex;gap:16px;align-items:center"><img id="av" src="${esc(avatar)}" alt="" style="width:90px;height:90px;border-radius:50%;object-fit:cover;background:var(--slate-p);border:4px solid #fff;box-shadow:var(--soft)"><button type="button" class="btn outline" id="pick">⬆ เปลี่ยนรูปโปรไฟล์</button><input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp"></div>
+  <div><label class="l">ชื่อที่แสดง</label><input class="field" name="name" value="${esc(p.name)}"></div><div><label class="l">คำโปรย (Tagline)</label><input class="field" name="tagline" value="${esc(p.tagline)}"></div><div><label class="l">ประวัติส่วนตัว</label><textarea class="field" name="bio" rows="5">${esc(p.bio)}</textarea></div>
+  <div><label class="l">แนวคิดในการทำงาน</label><textarea class="field" name="philosophy" rows="3">${esc(p.philosophy)}</textarea></div><div><label class="l">ทักษะ (คั่นด้วยจุลภาค)</label><input class="field" name="skills" value="${esc(p.skills.join(', '))}"></div><div><label class="l">ประสบการณ์</label><textarea class="field" name="experience" rows="3">${esc(p.experience)}</textarea></div><div><label class="l">อีเมลติดต่อ</label><input class="field" type="email" name="email" value="${esc(p.email)}"></div>
+  <div><label class="l">Social Media</label><div class="g2">${NET.map(n => `<div style="display:flex;gap:8px;align-items:center"><small style="width:70px;color:var(--slate)">${n}</small><input class="field" name="s_${n}" placeholder="https://…" value="${esc(p.socials[n])}"></div>`).join('')}</div></div><div style="text-align:right"><button class="btn dark">บันทึกโปรไฟล์</button></div></form>`);
+  $('#pick').onclick = () => $('#file').click();
+  $('#file').onchange = async e => { try { avatar = await readImage(e.target.files[0], () => { }); $('#av').src = avatar; toast('ok', 'โหลดรูปแล้ว (กดบันทึกเพื่อยืนยัน)'); } catch (er) { toast('err', er.message); } };
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const f = e.target; const u = v => (!v || /^https?:\/\//i.test(v) ? v : 'https://' + v);
+    S.profile = { ...p, avatar, name: f.name.value.trim() || 'Artist', tagline: f.tagline.value, bio: f.bio.value, philosophy: f.philosophy.value, experience: f.experience.value, email: f.email.value.trim(), skills: f.skills.value.split(',').map(s => s.trim()).filter(Boolean), socials: Object.fromEntries(NET.map(n => [n, u(f['s_' + n].value.trim())]).filter(([, v]) => v)) };
+    await save('profile'); toast('ok', 'บันทึกโปรไฟล์แล้ว'); await syncPrompt('แก้ไขโปรไฟล์', siteBody('แก้ไขโปรไฟล์'));
+  };
+}
+function viewSettings() {
+  const s = S.settings, PRE = ['#B60000', '#343F69', '#7785A8', '#2D343B', '#0E7C66', '#C2410C']; let logo = s.logo;
+  dshell('/dashboard/settings', 'Settings', '', `<form class="card fg" id="f" style="padding:24px;max-width:700px"><div><label class="l">ชื่อเว็บไซต์</label><input class="field" name="site_name" maxlength="40" value="${esc(s.site_name)}"></div><div><label class="l">Tagline</label><input class="field" name="tagline" value="${esc(s.tagline)}"></div>
+  <div><label class="l">ข้อความต้อนรับ (Hero)</label><input class="field" name="hero_title" value="${esc(s.hero_title)}"></div><div><label class="l">คำโปรยใต้ชื่อเว็บ</label><input class="field" name="hero_subtitle" value="${esc(s.hero_subtitle)}"></div>
+  <div><label class="l">โลโก้ (ถ้าไม่ใส่จะใช้โลโก้ตัวอักษร)</label><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><img id="lg" src="${esc(logo)}" alt="" style="height:38px;background:var(--charcoal);border-radius:6px;padding:4px" ${logo ? '' : 'hidden'}><button type="button" class="btn outline" id="pl">⬆ อัปโหลดโลโก้</button><button type="button" class="btn outline" id="rl">ลบโลโก้</button><input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp"></div></div>
+  <div><label class="l">สีเน้นของเว็บไซต์</label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${PRE.map(c => `<button type="button" data-c="${c}" aria-label="${c}" style="width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:${c};box-shadow:var(--soft)"></button>`).join('')}<input type="color" id="cp" value="${esc(s.accent)}"><input class="field" name="accent" style="width:110px" value="${esc(s.accent)}"></div></div>
+  <div><label class="l">จำนวนผลงานต่อหน้า (Portfolio)</label><input class="field" type="number" name="per_page" min="3" max="60" style="width:120px" value="${s.per_page}"></div><div style="text-align:right"><button class="btn dark">บันทึกการตั้งค่า</button></div></form>
+
+  <div class="card fg" style="padding:24px;max-width:700px;margin-top:24px" id="drv"><h3>☁ สำรองลง Google Drive + อีเมล (Apps Script)</h3>
+  <small style="color:var(--slate)">ทุกครั้งที่บันทึกข้อมูล เว็บจะถามก่อนว่าจะส่งสำเนาลง Drive ไหม — ค่าด้านล่างเก็บเฉพาะในเบราว์เซอร์นี้ ไม่อยู่ในซอร์สของเว็บ</small>
+  <div><label class="l">Web app URL (ลงท้ายด้วย /exec)</label><input class="field" id="dUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(S.drive.url)}"></div>
+  <div><label class="l">รหัสลับ (Token) — ต้องตรงกับ CONFIG.TOKEN ในสคริปต์</label><input class="field" id="dTok" type="password" autocomplete="off" value="${esc(S.drive.token)}"></div>
+  <label style="font-size:14px"><input type="checkbox" id="dOn" ${S.drive.enabled ? 'checked' : ''}> เปิดใช้งาน (ถามทุกครั้งก่อนส่ง)</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" id="dSave">บันทึกค่า</button><button class="btn outline" id="dTest">ทดสอบการเชื่อมต่อ</button><button class="btn outline" id="dAll">ส่งสำเนาทั้งหมดตอนนี้</button></div></div>
+  <div class="card fg" style="padding:24px;max-width:700px;margin-top:24px"><h3>ความปลอดภัยและข้อมูล</h3><form id="pw" class="g2"><input class="field" type="password" name="o" placeholder="รหัสผ่านเดิม" required><input class="field" type="password" name="n" placeholder="รหัสผ่านใหม่ (8+ ตัวอักษร)" minlength="8" required><button class="btn outline">เปลี่ยนรหัสผ่าน</button></form>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn dark" id="exp">⬇ สำรองข้อมูล (JSON)</button><button class="btn outline" id="imp">⬆ นำเข้าข้อมูล</button><input type="file" id="ifile" hidden accept="application/json"><button class="btn danger" id="rst">ล้างข้อมูลทั้งหมด</button></div><small style="color:var(--slate)">ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้ — ควรสำรองข้อมูลเป็นระยะ</small></div>`);
+  const setC = c => { $('#f').accent.value = c; $('#cp').value = c; document.documentElement.style.setProperty('--accent', c); };
+  $$('[data-c]').forEach(b => b.onclick = () => setC(b.dataset.c)); $('#cp').oninput = e => setC(e.target.value);
+  $('#pl').onclick = () => $('#file').click(); $('#file').onchange = async e => { try { logo = await readImage(e.target.files[0], () => { }); $('#lg').src = logo; $('#lg').hidden = false; } catch (er) { toast('err', er.message); } }; $('#rl').onclick = () => { logo = ''; $('#lg').hidden = true; };
+  $('#f').onsubmit = async e => { e.preventDefault(); const f = e.target; if (!/^#[0-9a-f]{6}$/i.test(f.accent.value)) return toast('err', 'รหัสสีไม่ถูกต้อง (เช่น #B60000)'); S.settings = { site_name: f.site_name.value.trim() || 'ARTSPACE', tagline: f.tagline.value, hero_title: f.hero_title.value, hero_subtitle: f.hero_subtitle.value, accent: f.accent.value, logo, per_page: Math.min(60, Math.max(3, +f.per_page.value || 12)) }; await save('settings'); applyTheme(); toast('ok', 'บันทึกการตั้งค่าแล้ว'); await syncPrompt('แก้ไขการตั้งค่าเว็บไซต์', siteBody('แก้ไขการตั้งค่า')); viewSettings(); };
+
+  const saveDrive = async () => { S.drive = { url: $('#dUrl').value.trim(), token: $('#dTok').value, enabled: $('#dOn').checked }; if (S.drive.enabled && !/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(S.drive.url)) { S.drive.enabled = false; $('#dOn').checked = false; await save('drive'); return toast('err', 'URL ไม่ถูกต้อง (ต้องเป็น https://script.google.com/macros/s/…/exec)'), false; } await save('drive'); return true; };
+  $('#dSave').onclick = async () => { if (await saveDrive()) toast('ok', 'บันทึกค่า Drive แล้ว'); };
+  $('#dTest').onclick = async () => { if (!await saveDrive() && !S.drive.url) return; if (!await confirmBox('ทดสอบการเชื่อมต่อ Drive?', 'จะส่งคำขอทดสอบ (ไม่มีข้อมูลผลงาน) ไปที่สคริปต์ของคุณ', 'ทดสอบ', { cancel: 'ยกเลิก', cls: 'dark' })) return; try { const j = await driveSend({ action: 'ping' }); toast('ok', '☁ เชื่อมต่อสำเร็จ' + (j.folderUrl ? ' — โฟลเดอร์: ' + j.folderUrl : '')); } catch (e) { toast('err', e.message); } };
+  $('#dAll').onclick = async () => { if (!await saveDrive() && !S.drive.url) return; if (!await confirmBox('ส่งสำเนาทั้งหมด?', `จะส่งผลงาน ${S.artworks.length} ชิ้น พร้อมโปรไฟล์และการตั้งค่า ไปที่ Drive ทีละรายการ`, 'ส่งทั้งหมด', { cancel: 'ยกเลิก', cls: 'dark' })) return;
+    try { let n = 0; for (const a of S.artworks) { toast('ok', `☁ กำลังส่ง ${++n}/${S.artworks.length}: ${a.title}`); await driveSend({ action: 'upsert', label: 'ส่งสำเนาทั้งหมด: ' + a.title, artwork: a, quiet: true }); } await driveSend({ ...siteBody('ส่งสำเนาทั้งหมด (เสร็จสิ้น ' + S.artworks.length + ' ชิ้น)') }); toast('ok', '☁ ส่งสำเนาทั้งหมดแล้ว'); } catch (e) { toast('err', e.message); } };
+  $('#pw').onsubmit = async e => { e.preventDefault(); try { await login(S.auth.email, e.target.o.value); const salt = crypto.getRandomValues(new Uint8Array(16)); S.auth.salt = b64(salt); S.auth.hash = await hashPw(e.target.n.value, salt); await save('auth'); e.target.reset(); toast('ok', 'เปลี่ยนรหัสผ่านแล้ว'); } catch (er) { toast('err', 'รหัสผ่านเดิมไม่ถูกต้อง'); } };
+  $('#exp').onclick = () => { const blob = new Blob([JSON.stringify({ v: 1, artworks: S.artworks, settings: S.settings, profile: S.profile, categories: S.categories })], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'artspace-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
+  $('#imp').onclick = () => $('#ifile').click();
+  $('#ifile').onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (!Array.isArray(d.artworks)) throw 0; if (!await confirmBox('นำเข้าข้อมูล?', 'ผลงาน หมวดหมู่ โปรไฟล์ และการตั้งค่าปัจจุบันจะถูกแทนที่ด้วยไฟล์สำรอง (บัญชีเจ้าของไม่เปลี่ยน)', 'นำเข้า')) return; await DB.tx('artworks', 'readwrite', s => s.clear()); for (const a of d.artworks) await DB.put(a); S.settings = { ...DEF.settings, ...d.settings }; S.profile = { ...DEF.profile, ...d.profile }; S.categories = d.categories || DEF.categories; for (const k of ['settings', 'profile', 'categories']) await save(k); S.artworks = await DB.all(); applyTheme(); toast('ok', 'นำเข้าข้อมูลแล้ว'); viewSettings(); } catch { toast('err', 'ไฟล์สำรองไม่ถูกต้อง'); } };
+  $('#rst').onclick = async () => { if (await confirmBox('ล้างข้อมูลทั้งหมด?', 'ผลงาน โปรไฟล์ การตั้งค่า และบัญชีเจ้าของจะถูกลบถาวร', 'ล้างทั้งหมด')) { await DB.clearAll(); sessionStorage.clear(); location.hash = '#/'; location.reload(); } };
+}
+
+/* ---------- router ---------- */
+function route() {
+  const p = location.hash.slice(1) || '/'; timers.forEach(clearInterval); timers = []; $$('.lbx').forEach(e => e.remove()); scrollTo(0, 0); applyTheme();
+  if (p.startsWith('/dashboard') && !loggedIn()) return go('/login');
+  let m;
+  if (p === '/') return viewHome(); if (p === '/portfolio') return viewPortfolio(); if (p === '/about') return viewAbout(); if (p === '/contact') return viewContact(); if (p === '/login') return viewLogin();
+  if ((m = p.match(/^\/artwork\/([\w-]+)$/))) return viewArtwork(m[1]);
+  if (p === '/dashboard') return viewDash(); if (p === '/dashboard/artworks') return viewList(); if (p === '/dashboard/artworks/new') return viewForm();
+  if ((m = p.match(/^\/dashboard\/artworks\/([\w-]+)\/edit$/))) return viewForm(m[1]);
+  if (p === '/dashboard/categories') return viewCats(); if (p === '/dashboard/profile') return viewProfile(); if (p === '/dashboard/settings') return viewSettings();
+  shell(`${banner('404')}<div class="wrap" style="padding:40px 0"><div class="empty">ไม่พบหน้าที่ต้องการ <a href="#/"><u>กลับหน้าหลัก</u></a></div></div>`);
+}
+addEventListener('hashchange', route);
+load().then(route).catch(e => { $('#app').innerHTML = '<p style="padding:40px">ไม่สามารถเปิดพื้นที่เก็บข้อมูลของเบราว์เซอร์ได้ (ปิดโหมดส่วนตัว หรืออนุญาต IndexedDB): ' + esc(e.message || e) + '</p>'; });
+
+</script>
+</body>
+</html>
